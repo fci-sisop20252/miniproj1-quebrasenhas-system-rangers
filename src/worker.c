@@ -178,9 +178,28 @@ int main(int argc, char *argv[]) {
         md5_string(current_password, computed_hash);
         
         // TODO 5: Comparar com o hash alvo
+        
+  if (strcmp(computed_hash, target_hash) == 0) {
+            printf("[Worker %d] SENHA ENCONTRADA: %s\n", worker_id, current_password);
+            save_result(worker_id, current_password);
+            passwords_checked++; // contou esta senha
+            break;
+        }     
+        
         // Se encontrou: salvar resultado e terminar
         
         // TODO 6: Incrementar para a próxima senha
+   if (password_compare(current_password, end_password) == 0) {
+            // Já testamos end_password; encerrar.
+            break;
+        }
+
+        // Caso contrário, gerar a próxima senha dentro do comprimento informado.
+        if (!increment_password(current_password, charset, charset_len, password_len)) {
+            // Overflow geral: não há próxima senha nesse comprimento
+            break;
+        }
+    }    
         // DICA: Use a função increment_password implementada acima
         
         // TODO: Verificar se chegou ao fim do intervalo
